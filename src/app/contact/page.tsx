@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import PageHero from "@/components/PageHero";
 import QuoteForm from "@/components/QuoteForm";
+import BrandLogo from "@/components/BrandLogo";
 import { company } from "@/data/company";
 
 export const metadata: Metadata = {
@@ -24,6 +25,13 @@ export default function ContactPage() {
         <div className="mx-auto grid w-full max-w-[1440px] grid-cols-1 gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:px-12">
           {/* Contact info cards */}
           <div className="lg:col-span-4 space-y-5">
+            <div className="flex flex-col items-center justify-center rounded-[24px] border border-[#D9D9D5] bg-white px-6 py-7 text-center">
+              <BrandLogo variant="stacked" />
+              <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.16em] text-[#5A5A56]">
+                {company.legalName} · {company.tagline}
+              </p>
+            </div>
+
             <div className="rounded-[24px] border border-[#D9D9D5] bg-[#171717] p-7 text-[#F6F4EF]">
               <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#E76F36]">
                 Direct Channels

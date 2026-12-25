@@ -14,7 +14,9 @@ export default function Footer() {
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 pb-16 border-b border-white/10">
           {/* Brand column */}
           <div className="lg:col-span-4 space-y-6">
-            <BrandLogo inverted />
+            <Link href="/" className="inline-block" aria-label={`${company.legalName} Home`}>
+              <BrandLogo variant="stacked" inverted />
+            </Link>
             <p className="max-w-sm text-sm leading-relaxed text-[#D9D9D5]/80">
               {company.shortDescription}
             </p>

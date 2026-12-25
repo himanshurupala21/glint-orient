@@ -6,6 +6,7 @@ import { ArrowRight } from "lucide-react";
 import PageHero from "@/components/PageHero";
 import WhyChooseUsSection from "@/components/WhyChooseUsSection";
 import FinalCtaSection from "@/components/FinalCtaSection";
+import BrandLogo from "@/components/BrandLogo";
 import { company } from "@/data/company";
 
 export const metadata: Metadata = {
@@ -38,12 +39,17 @@ export default function AboutPage() {
           </div>
 
           <div className="lg:col-span-6 space-y-6">
-            <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#E76F36]">
-              Company Overview
-            </span>
-            <h2 className="font-display-tight text-[clamp(2rem,4vw,3.3rem)] uppercase text-[#171717]">
-              Focused Exclusively On Toilet Seat Manufacturing.
-            </h2>
+            <div className="inline-flex items-center rounded-2xl border border-[#D9D9D5] bg-[#F6F4EF] px-6 py-4">
+              <BrandLogo variant="stacked" />
+            </div>
+            <div>
+              <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#E76F36]">
+                Company Overview
+              </span>
+              <h2 className="mt-2 font-display-tight text-[clamp(2rem,4vw,3.3rem)] uppercase text-[#171717]">
+                Focused Exclusively On Toilet Seat Manufacturing.
+              </h2>
+            </div>
             <p className="text-[15px] leading-relaxed text-[#5A5A56]">
               {company.shortDescription}
             </p>
