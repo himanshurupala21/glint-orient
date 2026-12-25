@@ -56,5 +56,5 @@ export const company: CompanyProfile = {
   websiteUrl: "https://glint-orient.vercel.app",
   heroModelUrl: null,
   showcaseModelUrl: null,
-  manufacturingVideoUrl: null,
+  manufacturingVideoUrl: "/videos/manufacturing-workflow.mp4",
 };

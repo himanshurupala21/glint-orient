@@ -3,13 +3,35 @@
 import React, { useRef, useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { ArrowLeft, ArrowRight, Play } from "lucide-react";
+import { ArrowLeft, ArrowRight, Pause, Play, Volume2, VolumeX } from "lucide-react";
 import { company } from "@/data/company";
 import { manufacturingStages } from "@/data/faqs";
 
 export default function ManufacturingSection() {
   const trackRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
   const [progress, setProgress] = useState(0);
+  const [isPlaying, setIsPlaying] = useState(true);
+  const [isMuted, setIsMuted] = useState(true);
+
+  const togglePlay = () => {
+    const vid = videoRef.current;
+    if (!vid) return;
+    if (vid.paused) {
+      vid.play().catch(() => {});
+      setIsPlaying(true);
+    } else {
+      vid.pause();
+      setIsPlaying(false);
+    }
+  };
+
+  const toggleMute = () => {
+    const vid = videoRef.current;
+    if (!vid) return;
+    vid.muted = !vid.muted;
+    setIsMuted(vid.muted);
+  };
 
   const handleScroll = () => {
     const el = trackRef.current;
@@ -65,19 +87,23 @@ export default function ManufacturingSection() {
           </div>
         </div>
 
-        {/* Optional full-width factory video banner (activates once company.manufacturingVideoUrl is set) */}
-        {company.manufacturingVideoUrl ? (
-          <div className="mt-12 relative aspect-[21/9] w-full overflow-hidden rounded-[28px] border border-[#D9D9D5] bg-[#171717]">
+        {/* Full-width factory video / image banner */}
+        <div className="mt-12 relative aspect-[16/9] sm:aspect-[21/9] min-h-[240px] w-full overflow-hidden rounded-[28px] border border-[#D9D9D5] bg-[#171717]">
+          {company.manufacturingVideoUrl ? (
             <video
+              ref={videoRef}
               src={company.manufacturingVideoUrl}
-              controls
+              autoPlay
+              muted
+              loop
               playsInline
+              preload="metadata"
               poster="/images/factory-moulding.jpg"
+              onPlay={() => setIsPlaying(true)}
+              onPause={() => setIsPlaying(false)}
               className="h-full w-full object-cover"
             />
-          </div>
-        ) : (
-          <div className="mt-12 relative aspect-[21/9] min-h-[220px] w-full overflow-hidden rounded-[28px] border border-[#D9D9D5] bg-[#171717]">
+          ) : (
             <Image
               src="/images/factory-moulding.jpg"
               alt="Clean modern manufacturing press hall"
@@ -85,23 +111,60 @@ export default function ManufacturingSection() {
               sizes="100vw"
               className="object-cover opacity-90"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#171717]/80 via-[#171717]/20 to-transparent" />
-            <div className="absolute bottom-6 left-6 right-6 flex flex-wrap items-end justify-between gap-4 text-[#F6F4EF]">
-              <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#E76F36]">
-                  Morbi, Gujarat Facility
-                </p>
-                <p className="mt-1 font-display text-xl sm:text-2xl font-extrabold uppercase tracking-tight">
-                  Dedicated Toilet Seat Production Workflow
-                </p>
-              </div>
-              <span className="hidden sm:inline-flex items-center gap-2 rounded-full border border-white/25 bg-[#171717]/60 px-4 py-2 font-mono text-[10px] uppercase tracking-[0.12em] backdrop-blur-sm">
-                <Play className="h-3 w-3 text-[#E76F36]" />
-                06 Connected Stages
-              </span>
+          )}
+
+          {/* Subtle gradient scrim keeping overlay headline razor-sharp over video */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#171717]/85 via-[#171717]/20 to-transparent"
+          />
+
+          {/* Top-right video controls */}
+          {company.manufacturingVideoUrl && (
+            <div className="absolute top-4 right-4 sm:top-5 sm:right-5 z-10 flex items-center gap-2">
+              <button
+                type="button"
+                onClick={togglePlay}
+                aria-label={isPlaying ? "Pause manufacturing video" : "Play manufacturing video"}
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-[#171717]/65 text-[#F6F4EF] backdrop-blur-md transition-colors hover:border-[#E76F36] hover:bg-[#E76F36]"
+              >
+                {isPlaying ? (
+                  <Pause className="h-4 w-4" />
+                ) : (
+                  <Play className="h-4 w-4 translate-x-[1px]" />
+                )}
+              </button>
+              <button
+                type="button"
+                onClick={toggleMute}
+                aria-label={isMuted ? "Unmute manufacturing video" : "Mute manufacturing video"}
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-[#171717]/65 text-[#F6F4EF] backdrop-blur-md transition-colors hover:border-[#E76F36] hover:bg-[#E76F36]"
+              >
+                {isMuted ? (
+                  <VolumeX className="h-4 w-4" />
+                ) : (
+                  <Volume2 className="h-4 w-4" />
+                )}
+              </button>
             </div>
+          )}
+
+          {/* Preserved editorial text overlay */}
+          <div className="pointer-events-none absolute bottom-5 left-5 right-5 sm:bottom-6 sm:left-6 sm:right-6 z-10 flex flex-wrap items-end justify-between gap-4 text-[#F6F4EF]">
+            <div>
+              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#E76F36]">
+                Morbi, Gujarat Facility
+              </p>
+              <p className="mt-1 font-display text-xl sm:text-2xl lg:text-3xl font-extrabold uppercase tracking-tight">
+                Dedicated Toilet Seat Production Workflow
+              </p>
+            </div>
+            <span className="hidden sm:inline-flex items-center gap-2 rounded-full border border-white/25 bg-[#171717]/60 px-4 py-2 font-mono text-[10px] uppercase tracking-[0.12em] backdrop-blur-sm">
+              <Play className="h-3 w-3 text-[#E76F36]" />
+              06 Connected Stages
+            </span>
           </div>
-        )}
+        </div>
 
         {/* Connected progress bar (desktop) */}
         <div className="mt-10 hidden lg:block">
