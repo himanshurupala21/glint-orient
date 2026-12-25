@@ -42,18 +42,21 @@ export default function Navbar() {
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
           solid
-            ? "bg-[#F6F4EF]/94 backdrop-blur-md border-b border-[#D9D9D5]/80 py-2.5"
-            : "bg-transparent border-b border-transparent py-4"
+            ? "bg-[#F6F4EF]/94 backdrop-blur-md border-b border-[#D9D9D5]/80 py-2"
+            : "bg-transparent border-b border-transparent py-3"
         }`}
       >
         <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-12">
           {/* Left: Brand Logo */}
           <Link
             href="/"
-            className="focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E76F36] rounded-lg"
+            className="flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E76F36] rounded-lg"
             aria-label={`${company.legalName} Home`}
           >
-            <BrandLogo variant="horizontal" />
+            <BrandLogo
+              variant="stacked"
+              size={scrolled ? "nav-scrolled" : "nav"}
+            />
           </Link>
 
           {/* Center: Minimal Navigation */}

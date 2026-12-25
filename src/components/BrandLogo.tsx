@@ -9,17 +9,20 @@ interface BrandLogoProps {
   compact?: boolean;
   /**
    * "stacked" — exact original uploaded lockup (emblem above wordmark, 1532×1050)
-   * "horizontal" — balanced navbar lockup (emblem left, wordmark right, 703×196)
+   * "horizontal" — side-by-side lockup (emblem left, wordmark right, 703×196)
    * "mark" — standalone hexagonal G emblem (512×512)
    */
   variant?: "stacked" | "horizontal" | "mark";
+  /** Preset vertical scale for the logo */
+  size?: "nav" | "nav-scrolled" | "default";
   className?: string;
 }
 
 export default function BrandLogo({
   inverted = false,
   compact = false,
-  variant = "horizontal",
+  variant = "stacked",
+  size = "default",
   className = "",
 }: BrandLogoProps) {
   const mode = compact ? "mark" : variant;
@@ -39,38 +42,45 @@ export default function BrandLogo({
     );
   }
 
-  if (mode === "stacked") {
+  if (mode === "horizontal") {
     return (
       <span className={`inline-flex shrink-0 items-center select-none ${className}`}>
         <Image
           src={
             inverted
-              ? "/images/glint-innovation-logo-dark.png"
-              : "/images/glint-innovation-logo.png"
+              ? "/images/glint-innovation-logo-horizontal-dark.png"
+              : "/images/glint-innovation-logo-horizontal.png"
           }
           alt={company.legalName}
-          width={1532}
-          height={1050}
+          width={703}
+          height={196}
           priority
-          className="h-24 w-auto object-contain"
+          className="h-10 sm:h-12 w-auto object-contain"
         />
       </span>
     );
   }
+
+  const heightClass =
+    size === "nav-scrolled"
+      ? "h-11 sm:h-12"
+      : size === "nav"
+      ? "h-12 sm:h-[60px]"
+      : "h-24";
 
   return (
     <span className={`inline-flex shrink-0 items-center select-none ${className}`}>
       <Image
         src={
           inverted
-            ? "/images/glint-innovation-logo-horizontal-dark.png"
-            : "/images/glint-innovation-logo-horizontal.png"
+            ? "/images/glint-innovation-logo-dark.png"
+            : "/images/glint-innovation-logo.png"
         }
         alt={company.legalName}
-        width={703}
-        height={196}
+        width={1532}
+        height={1050}
         priority
-        className="h-10 sm:h-12 w-auto object-contain"
+        className={`${heightClass} w-auto object-contain transition-all duration-300`}
       />
     </span>
   );
