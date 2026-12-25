@@ -51,8 +51,8 @@ export default function WhyChooseUsSection() {
             </h2>
           </div>
           <p className="max-w-sm text-sm leading-relaxed text-[#5A5A56]">
-            Zero inflated claims. Clear B2B capability built around product
-            consistency, customization readiness, and reliable export support.
+            Practical manufacturing discipline focused on finish consistency,
+            flexible customization, and responsive B2B supply support.
           </p>
         </div>
 

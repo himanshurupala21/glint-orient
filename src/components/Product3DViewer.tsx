@@ -2,7 +2,9 @@
 
 import React, { useState } from "react";
 import dynamic from "next/dynamic";
+import Link from "next/link";
 import {
+  ArrowRight,
   Box,
   ChevronDown,
   ChevronUp,
@@ -21,7 +23,7 @@ const ToiletSeat3D = dynamic(() => import("./ToiletSeat3D"), {
       <div className="flex flex-col items-center gap-3">
         <Box className="h-8 w-8 text-[#E76F36] animate-spin" />
         <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#5A5A56]">
-          Initializing 3D Assembly…
+          Loading 3D Experience…
         </span>
       </div>
     </div>
@@ -76,16 +78,15 @@ export default function Product3DViewer() {
           </div>
 
           <p className="max-w-md text-[15px] leading-relaxed text-[#5A5A56]">
-            Rotate 360°, zoom into hinge tolerances, toggle lid elevation, or
-            explode the assembly to inspect the lid, ergonomic seat ring,
-            soft-close hinges, bumpers, and mounting kit.
+            Rotate 360°, zoom into hinge alignment, preview finishes, lift the
+            lid, or explode the assembly to inspect every sub-component.
           </p>
         </div>
 
-        {/* Viewer canvas + controls layout */}
+        {/* Viewer canvas + controls */}
         <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-12">
-          {/* 3D Canvas Stage */}
-          <div className="relative lg:col-span-8 h-[420px] sm:h-[520px] lg:h-[600px] overflow-hidden rounded-[28px] border border-[#D9D9D5] bg-[#F6F4EF] grid-hairline">
+          {/* 3D Stage */}
+          <div className="relative lg:col-span-8 h-[400px] sm:h-[520px] lg:h-[600px] overflow-hidden rounded-[28px] border border-[#D9D9D5] bg-[#F6F4EF]">
             <ToiletSeat3D
               modelUrl={company.showcaseModelUrl}
               interactive
@@ -97,17 +98,17 @@ export default function Product3DViewer() {
               zoomSignal={zoomSignal}
             />
 
-            {/* Floating top-left badge */}
-            <div className="pointer-events-none absolute top-5 left-5 flex items-center gap-2.5 rounded-full border border-[#171717]/10 bg-white/80 px-4 py-1.5 backdrop-blur-md">
+            {/* Minimal top-left status chip */}
+            <div className="pointer-events-none absolute top-5 left-5 flex items-center gap-2.5 rounded-full border border-[#171717]/10 bg-white/85 px-4 py-1.5 backdrop-blur-md">
               <span className="h-2 w-2 rounded-full bg-[#E76F36]" />
               <span className="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-[#171717]">
                 {company.showcaseModelUrl
-                  ? "Custom GLB Model Loaded"
-                  : "Interactive Procedural 3D Placeholder"}
+                  ? "Interactive Production 3D Model"
+                  : "Interactive 3D Reference Assembly"}
               </span>
             </div>
 
-            {/* Quick canvas zoom / rotate controls */}
+            {/* Canvas zoom & spin controls */}
             <div className="absolute bottom-5 right-5 flex items-center gap-2">
               <button
                 type="button"
@@ -141,17 +142,16 @@ export default function Product3DViewer() {
             </div>
 
             <div className="pointer-events-none absolute bottom-5 left-5 hidden sm:block font-mono text-[10px] uppercase tracking-[0.12em] text-[#5A5A56]">
-              Drag to orbit · Scroll to zoom
+              Drag to orbit · Pinch or scroll to zoom
             </div>
           </div>
 
-          {/* Right: Clean Architectural Inspector Panel */}
+          {/* Right Control Panel */}
           <div className="lg:col-span-4 flex flex-col justify-between gap-6 rounded-[28px] border border-[#D9D9D5] bg-[#171717] p-7 text-[#F6F4EF]">
             <div className="space-y-7">
-              {/* Camera perspectives */}
               <div>
                 <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#D6C2A4]">
-                  Camera Perspective
+                  Camera Angle
                 </p>
                 <div className="mt-3 flex flex-wrap gap-2">
                   {CAMERA_OPTIONS.map((opt) => (
@@ -171,10 +171,9 @@ export default function Product3DViewer() {
                 </div>
               </div>
 
-              {/* Finish selector */}
               <div>
                 <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#D6C2A4]">
-                  Surface Finish Preview
+                  Finish & Colour Preview
                 </p>
                 <div className="mt-3 grid grid-cols-3 gap-2">
                   {FINISH_OPTIONS.map((opt) => (
@@ -200,7 +199,6 @@ export default function Product3DViewer() {
                 </div>
               </div>
 
-              {/* Lid Elevation slider */}
               <div>
                 <div className="flex items-center justify-between">
                   <label
@@ -237,7 +235,6 @@ export default function Product3DViewer() {
                 />
               </div>
 
-              {/* Exploded View slider */}
               <div>
                 <div className="flex items-center justify-between">
                   <label
@@ -245,7 +242,7 @@ export default function Product3DViewer() {
                     className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-[#D6C2A4]"
                   >
                     <Layers className="h-3.5 w-3.5 text-[#E76F36]" />
-                    Exploded Assembly View
+                    Exploded Assembly
                   </label>
                   <button
                     type="button"
@@ -274,24 +271,20 @@ export default function Product3DViewer() {
               </div>
             </div>
 
-            {/* GLB plug-in clarity note */}
-            <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-4">
-              <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#E76F36]">
-                GLB / GLTF Ready
-              </p>
-              <p className="mt-1.5 text-[11px] leading-relaxed text-[#D9D9D5]/75">
-                Showing a real-time Three.js assembly. Drop your CAD-exported{" "}
-                <code className="rounded bg-white/10 px-1 py-0.5 font-mono text-[10px] text-white">
-                  .glb
-                </code>{" "}
-                model into{" "}
-                <code className="rounded bg-white/10 px-1 py-0.5 font-mono text-[10px] text-white">
-                  public/models/
-                </code>{" "}
-                and set <code className="font-mono text-white">showcaseModelUrl</code> in{" "}
-                <code className="font-mono text-white">src/data/company.ts</code>.
-              </p>
-            </div>
+            <Link
+              href="/quote?category=oem"
+              className="group flex w-full items-center justify-between rounded-2xl border border-white/15 bg-white/[0.05] px-5 py-4 transition-colors hover:border-[#E76F36] hover:bg-[#E76F36]"
+            >
+              <div>
+                <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#D6C2A4] group-hover:text-white/90">
+                  Custom CAD / OEM
+                </p>
+                <p className="text-sm font-semibold text-white">
+                  Request Custom Model Sample
+                </p>
+              </div>
+              <ArrowRight className="h-4 w-4 text-white transition-transform group-hover:translate-x-1" />
+            </Link>
           </div>
         </div>
       </div>

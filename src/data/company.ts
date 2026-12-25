@@ -21,14 +21,14 @@ export interface CompanyProfile {
   businessHours: string;
   websiteUrl: string;
   /**
-   * Optional path to a real GLB/GLTF 3D model in `/public/models/`.
-   * Leave as `null` to display the interactive procedural 3D toilet seat cover assembly.
-   * Example: "/models/toilet-seat-cover.glb"
+   * Optional path to a CAD-exported GLB/GLTF 3D model in `/public/models/`.
+   * Example: "/models/glint-toilet-seat.glb"
+   * When null, the interactive real-time 3D reference assembly is shown.
    */
   heroModelUrl: string | null;
   showcaseModelUrl: string | null;
-  /** Note shown subtly in the Contact info sidebar. */
-  dataNotice: string;
+  /** Optional manufacturing reel / factory tour video URL (MP4/WebM). */
+  manufacturingVideoUrl: string | null;
 }
 
 export const company: CompanyProfile = {
@@ -36,7 +36,7 @@ export const company: CompanyProfile = {
   legalName: "GLINT INNOVATION LLP",
   tagline: "PREMIUM TOILET SEAT SOLUTIONS",
   shortDescription:
-    "Manufacturer of premium toilet seat covers, lids, accessories, and custom OEM sanitaryware solutions engineered in Morbi, Gujarat for domestic and international B2B supply.",
+    "Manufacturer of precision toilet seat covers, soft-close lids, hardware kits, and custom OEM sanitaryware solutions crafted in Morbi, Gujarat for domestic and international B2B supply.",
   email: "glintinnovationllp@gmail.com",
   phone: "+91 99131 26256",
   whatsapp: "+91 99131 26256",
@@ -52,10 +52,9 @@ export const company: CompanyProfile = {
     linkedin: "https://www.linkedin.com/company/glint-innovation-llp",
     instagram: "https://www.instagram.com/glintinnovationllp",
   },
-  businessHours: "Mon – Sat · IST (Confirm exact timings)",
+  businessHours: "Monday – Saturday · IST",
   websiteUrl: "https://glint-orient.vercel.app",
   heroModelUrl: null,
   showcaseModelUrl: null,
-  dataNotice:
-    "Verified company details sourced from the official Glint Innovation LLP letterhead. Update social profile links and business hours in src/data/company.ts if needed.",
+  manufacturingVideoUrl: null,
 };

@@ -5,7 +5,7 @@ import { company } from "@/data/company";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: `Privacy policy template for ${company.name} — update with legally reviewed terms prior to launch.`,
+  description: `Privacy policy for ${company.legalName} website visitors and B2B quotation enquiries.`,
 };
 
 export default function PrivacyPage() {
@@ -14,25 +14,20 @@ export default function PrivacyPage() {
       <PageHero
         eyebrow="Legal Information"
         title="Privacy Policy."
-        description="Editable privacy policy template for B2B website visitors and quotation enquiries. Review with qualified legal counsel before publishing."
+        description={`How ${company.legalName} collects, uses, and protects information submitted through this website.`}
       />
 
       <section className="bg-[#FFFFFF] py-16 lg:py-24">
         <div className="mx-auto max-w-3xl px-5 sm:px-8 space-y-10 text-[15px] leading-relaxed text-[#5A5A56]">
-          <div className="rounded-2xl border border-[#E76F36]/35 bg-[#F6F4EF] p-5 font-mono text-[11px] text-[#5A5A56]">
-            Placeholder Notice: Replace bracketed text with your verified legal
-            company details and jurisdiction-specific data protection policies.
-          </div>
-
           <div className="space-y-3">
             <h2 className="font-display text-2xl font-extrabold uppercase text-[#171717]">
               1. Information We Collect
             </h2>
             <p>
               When you submit a quotation or contact enquiry to {company.legalName}
-              , we collect the business contact details you choose to provide,
-              including your name, company name, email address, phone number,
-              country, product interest, and project message.
+              , we collect the business contact details you provide — including
+              your name, company name, email address, phone number, country,
+              product selection, optional drawing files, and project message.
             </p>
           </div>
 
@@ -41,9 +36,9 @@ export default function PrivacyPage() {
               2. How We Use Information
             </h2>
             <p>
-              Information submitted through this website is used solely to review
-              and respond to your B2B product, wholesale, or OEM manufacturing
-              enquiries and to maintain relevant commercial correspondence.
+              Submitted information is used strictly to review and respond to
+              your B2B product, wholesale, or OEM manufacturing enquiries and to
+              maintain relevant commercial correspondence.
             </p>
           </div>
 
@@ -52,8 +47,10 @@ export default function PrivacyPage() {
               3. Data Sharing & Retention
             </h2>
             <p>
-              [Insert confirmed data retention period and any third-party CRM,
-              hosting, or email processing providers used by your organization.]
+              We do not sell visitor enquiry data to third parties. Business
+              enquiries are retained only as long as necessary to support
+              quotation review, order coordination, and applicable legal
+              obligations.
             </p>
           </div>
 

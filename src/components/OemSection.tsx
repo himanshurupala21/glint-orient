@@ -3,19 +3,19 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Check } from "lucide-react";
 
-const OEM_POINTS = [
-  "Custom product requirements",
-  "Branding and packaging possibilities",
-  "Product customization",
+const OEM_CAPABILITIES = [
+  "Custom designs & silhouettes",
+  "Colour shade customization",
+  "Hinge & damper customization",
+  "Private-label branding options",
+  "Custom retail & export packaging",
   "Bulk manufacturing enquiries",
-  "Distributor partnerships",
 ];
 
 export default function OemSection() {
   return (
     <section className="relative bg-[#171717] py-24 lg:py-32 text-[#F6F4EF] overflow-hidden">
       <div className="mx-auto grid w-full max-w-[1440px] grid-cols-1 gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:items-center lg:px-12">
-        {/* Left copy */}
         <div className="lg:col-span-6">
           <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#E76F36]">
             07 · OEM & Private Label
@@ -26,16 +26,16 @@ export default function OemSection() {
             <span className="text-[#D6C2A4]">Our Manufacturing.</span>
           </h2>
           <p className="mt-6 max-w-lg text-[15px] sm:text-base leading-relaxed text-[#D9D9D5]/85">
-            Looking for a manufacturing partner for your toilet seat cover
-            business? We support business buyers with product customization and
-            OEM manufacturing enquiries.
+            Build your sanitaryware range with a focused manufacturing partner.
+            From ceramic-matched shapes to custom-printed boxes, we tailor every
+            detail for B2B buyers and international brands.
           </p>
 
           <ul className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2">
-            {OEM_POINTS.map((point) => (
+            {OEM_CAPABILITIES.map((point) => (
               <li
                 key={point}
-                className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-[#F6F4EF]"
+                className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3.5 text-sm text-[#F6F4EF]"
               >
                 <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#E76F36] text-white">
                   <Check className="h-3.5 w-3.5" />
@@ -48,21 +48,20 @@ export default function OemSection() {
           <div className="mt-10 flex flex-wrap items-center gap-4">
             <Link
               href="/quote?category=oem"
-              className="group inline-flex items-center gap-3 rounded-full bg-[#E76F36] px-7 py-4 text-[12px] font-bold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#d45d25]"
+              className="group inline-flex items-center gap-3 rounded-full bg-[#E76F36] px-8 py-4 text-[12px] font-bold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#d45d25]"
             >
-              Discuss Your Requirements
+              Start OEM Enquiry
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
             <Link
               href="/oem"
-              className="inline-flex items-center gap-2 rounded-full border border-white/20 px-6 py-4 text-[12px] font-bold uppercase tracking-[0.12em] text-[#F6F4EF] transition-colors hover:border-white"
+              className="inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-4 text-[12px] font-bold uppercase tracking-[0.12em] text-[#F6F4EF] transition-colors hover:border-white"
             >
               OEM Overview
             </Link>
           </div>
         </div>
 
-        {/* Right visual: Exploded OEM components flat-lay */}
         <div className="lg:col-span-6">
           <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[28px] border border-white/15 bg-[#F6F4EF]">
             <Image

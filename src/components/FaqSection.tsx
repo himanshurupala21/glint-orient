@@ -16,7 +16,7 @@ export default function FaqSection() {
       <div className="mx-auto grid w-full max-w-[1440px] grid-cols-1 gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:px-12">
         <div className="lg:col-span-5">
           <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#E76F36]">
-            09 · Frequently Asked Questions
+            08 · Frequently Asked Questions
           </span>
           <h2 className="mt-4 font-display-tight text-[clamp(2.4rem,4.8vw,4rem)] uppercase text-[#171717]">
             Clear Answers

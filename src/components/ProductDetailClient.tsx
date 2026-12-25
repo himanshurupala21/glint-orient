@@ -19,18 +19,17 @@ export default function ProductDetailClient({
 
   const handleDownloadSpec = () => {
     const lines = [
-      `${company.name} — PRODUCT SPECIFICATION SHEET`,
-      `Status: Editable Placeholder (Verify with manufacturer prior to distribution)`,
+      `${company.legalName} — PRODUCT SPECIFICATION SHEET`,
       `------------------------------------------------------------`,
       `Product Name: ${product.name}`,
+      `Product Code: ${product.code}`,
       `Category: ${product.category}`,
-      `Product ID: ${product.id}`,
       `Shape: ${product.shape}`,
       ``,
       `OVERVIEW`,
       product.overview,
       ``,
-      `DIMENSIONS (Editable)`,
+      `DIMENSIONS`,
       `- Length: ${product.dimensions.length}`,
       `- Width: ${product.dimensions.width}`,
       `- Hinge Spread: ${product.dimensions.hingeSpread}`,
@@ -45,7 +44,7 @@ export default function ProductDetailClient({
       `KEY FEATURES`,
       ...product.features.map((f) => `- ${f}`),
       ``,
-      `TECHNICAL SPECIFICATIONS (Editable)`,
+      `TECHNICAL SPECIFICATIONS`,
       ...product.specifications.map((s) => `- ${s.label}: ${s.value}`),
       ``,
       `APPLICATIONS`,
@@ -114,7 +113,7 @@ export default function ProductDetailClient({
                 {product.category}
               </span>
               <span className="font-mono text-[11px] text-[#5A5A56]">
-                ID: {product.id.toUpperCase()}
+                {product.code}
               </span>
             </div>
             <h2 className="mt-2 font-display text-3xl sm:text-4xl font-extrabold uppercase tracking-tight text-[#171717]">
@@ -129,7 +128,7 @@ export default function ProductDetailClient({
           <div>
             <div className="flex items-center justify-between">
               <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#171717]">
-                Available Colours (Editable)
+                Available Colours
               </p>
               <span className="font-mono text-[11px] text-[#5A5A56]">
                 {product.colours[activeColour]?.name}
@@ -196,7 +195,9 @@ export default function ProductDetailClient({
           {/* Action buttons */}
           <div className="flex flex-col gap-3 pt-2 no-print">
             <Link
-              href={`/quote?category=${product.categoryKey}`}
+              href={`/quote?category=${product.categoryKey}&product=${encodeURIComponent(
+                `${product.name} (${product.code})`
+              )}`}
               className="group flex w-full items-center justify-center gap-3 rounded-full bg-[#E76F36] px-7 py-4 text-[12px] font-bold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#d45d25]"
             >
               Request Quotation
@@ -229,7 +230,7 @@ export default function ProductDetailClient({
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
           <div className="rounded-[24px] border border-[#D9D9D5] bg-[#F6F4EF] p-7 sm:p-9">
             <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#E76F36]">
-              Dimensions (Editable)
+              Dimensions
             </p>
             <dl className="mt-5 divide-y divide-[#D9D9D5]">
               <div className="flex items-center justify-between py-3.5 text-sm">
@@ -261,7 +262,7 @@ export default function ProductDetailClient({
 
           <div className="rounded-[24px] border border-[#D9D9D5] bg-[#F6F4EF] p-7 sm:p-9">
             <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#E76F36]">
-              Technical Specifications (Editable)
+              Technical Specifications
             </p>
             <dl className="mt-5 divide-y divide-[#D9D9D5]">
               {product.specifications.map((spec) => (

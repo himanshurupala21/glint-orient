@@ -23,7 +23,7 @@ export default function FinalCtaSection() {
       <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12">
         <div className="max-w-2xl">
           <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#E76F36]">
-            10 · Start Your Enquiry
+            09 · Start Your Enquiry
           </span>
           <h2 className="mt-5 font-display-tight text-[clamp(2.9rem,6.8vw,5.8rem)] uppercase">
             Let&apos;s Build

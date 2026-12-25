@@ -8,7 +8,7 @@ import { company } from "@/data/company";
 
 export const metadata: Metadata = {
   title: "Contact Us",
-  description: `Connect with ${company.name} for B2B toilet seat cover wholesale, catalogue requests, distributor partnerships, and OEM enquiries.`,
+  description: `Connect with ${company.legalName} in Morbi, Gujarat for B2B toilet seat cover wholesale, catalogue requests, distributor partnerships, and OEM enquiries.`,
 };
 
 export default function ContactPage() {
@@ -18,12 +18,11 @@ export default function ContactPage() {
         eyebrow="Contact Us"
         title="Speak With Our Team."
         accentWord="Our Team."
-        description="Domestic wholesale, international export enquiries, catalogue requests, and OEM manufacturing discussions — reach us directly or submit your brief below."
+        description="Domestic wholesale, international export enquiries, catalogue requests, and OEM manufacturing discussions — reach our Morbi team directly or send your brief below."
       />
 
       <section className="bg-[#F6F4EF] py-16 lg:py-24">
         <div className="mx-auto grid w-full max-w-[1440px] grid-cols-1 gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:px-12">
-          {/* Contact info cards */}
           <div className="lg:col-span-4 space-y-5">
             <div className="flex flex-col items-center justify-center rounded-[24px] border border-[#D9D9D5] bg-white px-6 py-7 text-center">
               <BrandLogo variant="stacked" />
@@ -45,7 +44,7 @@ export default function ContactPage() {
                     </p>
                     <a
                       href={`mailto:${company.email}`}
-                      className="mt-0.5 block font-medium hover:text-[#E76F36] transition-colors"
+                      className="mt-0.5 block font-medium hover:text-[#E76F36] transition-colors break-all"
                     >
                       {company.email}
                     </a>
@@ -100,7 +99,7 @@ export default function ContactPage() {
                   <Clock className="h-4 w-4 mt-1 shrink-0 text-[#E76F36]" />
                   <div>
                     <p className="font-mono text-[10px] uppercase tracking-wider text-white/50">
-                      Hours
+                      Business Hours
                     </p>
                     <p className="mt-0.5 text-[#D9D9D5]/85">
                       {company.businessHours}
@@ -108,10 +107,6 @@ export default function ContactPage() {
                   </div>
                 </li>
               </ul>
-            </div>
-
-            <div className="rounded-[24px] border border-[#D9D9D5] bg-white p-6 font-mono text-[11px] leading-relaxed text-[#5A5A56]">
-              {company.dataNotice}
             </div>
           </div>
 

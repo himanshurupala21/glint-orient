@@ -58,15 +58,6 @@ export default function ProductCatalogClient() {
           ))}
         </div>
 
-        {/* Placeholder editing notice */}
-        <div className="mt-16 rounded-2xl border border-[#D9D9D5] bg-[#F6F4EF] p-5 text-center font-mono text-[11px] text-[#5A5A56]">
-          All product categories, materials, dimensions, and specs are editable
-          placeholders managed centrally in{" "}
-          <code className="rounded bg-white px-1.5 py-0.5 text-[#171717]">
-            src/data/products.ts
-          </code>
-          .
-        </div>
       </div>
     </section>
   );

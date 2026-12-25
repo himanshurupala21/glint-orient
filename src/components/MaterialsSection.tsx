@@ -7,31 +7,25 @@ import { motion } from "framer-motion";
 const MATERIAL_FEATURES = [
   {
     number: "01",
-    title: "Premium Materials",
+    title: "Selected Materials",
     summary:
-      "Raw material grades selected to match product category, finish expectations, and buyer market requirements.",
-    placeholderNote:
-      "[Editable — Insert confirmed material options once verified; no unverified chemical or certification claims.]",
+      "Raw material grades matched to each product category, surface finish target, and regional market requirement.",
     image: "/images/detail-materials.jpg",
-    alt: "Raw thermoset resin granules and polished material sample tile",
+    alt: "Raw polymer resin granules and smooth moulded sample tile",
   },
   {
     number: "02",
     title: "Precision Moulding",
     summary:
-      "Controlled tooling setup and clean edge formation engineered for consistent silhouettes and balanced lid fit.",
-    placeholderNote:
-      "[Editable — Add confirmed moulding methods and finish standards used in production.]",
+      "Clean tooling alignment and controlled forming engineered for smooth contours, consistent silhouettes, and balanced lid fit.",
     image: "/images/factory-moulding.jpg",
-    alt: "Precision steel moulding press hall",
+    alt: "Modern steel moulding press hall",
   },
   {
     number: "03",
     title: "Durable Construction",
     summary:
-      "Structural geometry, hinge seating, and stability bumpers aligned for dependable everyday performance.",
-    placeholderNote:
-      "[Editable — Replace with verified structural specifications and hinge hardware details only.]",
+      "Reinforced geometry, machined metallic hinge seating, and underside stability bumpers aligned for dependable everyday use.",
     image: "/images/detail-hinge.jpg",
     alt: "Macro detail of brushed stainless steel soft-close hinge",
   },
@@ -39,11 +33,9 @@ const MATERIAL_FEATURES = [
     number: "04",
     title: "Quality Control",
     summary:
-      "Dedicated surface finish checks, alignment review, and packaging verification before dispatch.",
-    placeholderNote:
-      "[Editable — Document actual inspection checkpoints implemented on your floor.]",
+      "Dedicated surface finish checks, alignment reviews, and protective packing verification prior to dispatch.",
     image: "/images/factory-quality.jpg",
-    alt: "Quality inspection technician checking glossy surface finish",
+    alt: "Quality specialist inspecting glossy white toilet seat cover finish",
   },
 ];
 
@@ -80,8 +72,8 @@ export default function MaterialsSection() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.25 }}
                   transition={{ duration: 0.45, delay: idx * 0.05 }}
-                  className={`group flex w-full flex-col py-7 text-left transition-colors ${
-                    isActive ? "bg-transparent" : "opacity-75 hover:opacity-100"
+                  className={`group flex w-full flex-col py-8 text-left transition-opacity ${
+                    isActive ? "opacity-100" : "opacity-65 hover:opacity-100"
                   }`}
                 >
                   <div className="flex items-start gap-5">
@@ -108,11 +100,6 @@ export default function MaterialsSection() {
                       <p className="mt-3 text-sm sm:text-[15px] leading-relaxed text-[#5A5A56]">
                         {item.summary}
                       </p>
-                      {isActive && (
-                        <p className="mt-3 border-l-2 border-[#E76F36] pl-3 font-mono text-[11px] leading-relaxed text-[#5A5A56]">
-                          {item.placeholderNote}
-                        </p>
-                      )}
                     </div>
                   </div>
                 </motion.button>
@@ -138,7 +125,7 @@ export default function MaterialsSection() {
                 />
               ))}
 
-              <div className="absolute bottom-5 left-5 right-5 flex items-center justify-between rounded-2xl bg-[#171717]/82 px-5 py-3.5 text-[#F6F4EF] backdrop-blur-md">
+              <div className="absolute bottom-5 left-5 right-5 flex items-center justify-between rounded-2xl bg-[#171717]/84 px-5 py-3.5 text-[#F6F4EF] backdrop-blur-md">
                 <div>
                   <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#E76F36]">
                     Focus {active.number}
@@ -148,7 +135,7 @@ export default function MaterialsSection() {
                   </p>
                 </div>
                 <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-white/60">
-                  Studio Macro
+                  Craft & Engineering
                 </span>
               </div>
             </div>

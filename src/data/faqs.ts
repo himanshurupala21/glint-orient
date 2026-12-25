@@ -4,103 +4,70 @@ export interface FaqItem {
   answer: string;
 }
 
-/**
- * Editable FAQ entries.
- * Answers avoid inventing certifications, capacities, or unverified policies.
- */
 export const faqs: FaqItem[] = [
   {
     id: "faq-1",
     question: "What types of toilet seat covers do you manufacture?",
     answer:
-      "We offer a structured portfolio covering Standard Toilet Seat Covers, Premium Slim Covers, Soft Close Toilet Seats, Heavy Duty Commercial Seats, Designer Matte Editions, and Custom OEM Products. Update this answer with your exact confirmed SKU range.",
+      "Glint Innovation LLP manufactures a complete range across Standard Oval, Premium Slim D-Series, Soft Close Precision, Heavy Duty Commercial, Designer Matte, and Custom OEM toilet seat cover categories.",
   },
   {
     id: "faq-2",
-    question: "What materials are available?",
+    question: "What materials and surface finishes are available?",
     answer:
-      "Material selection can be aligned with product category, budget, and target market requirements. [Insert confirmed material options here once verified with the manufacturing team.]",
+      "Material grades, surface finishes (gloss or matte), and colour directions are matched to your target product tier and order specification. Contact our team with your product brief to receive current material options and finish samples.",
   },
   {
     id: "faq-3",
     question: "Do you provide OEM manufacturing?",
     answer:
-      "Yes — our website and enquiry workflow are structured for OEM manufacturing partnerships. Share your technical drawing, ceramic pan reference, hinge preference, and estimated order quantity via the Request a Quote page to begin a discussion.",
+      "Yes. We collaborate directly with sanitaryware brands, importers, and wholesalers on OEM development. Share your ceramic pan reference, CAD or PDF drawing, hinge preference, and estimated quantity through our quotation form to start.",
   },
   {
     id: "faq-4",
-    question: "Can I request customized designs?",
+    question: "Can I request customized designs, colours, or hinges?",
     answer:
-      "Custom shapes, surface finishes, colour directions, hinge pairings, and packaging specifications can be discussed based on project scope and order volume. Final feasibility and tooling requirements are confirmed after reviewing your brief.",
+      "Custom silhouettes, shade matching, hinge mechanisms, quick-release options, and hardware finishes can be coordinated based on project scope and order volume. Feasibility and timelines are confirmed after technical review.",
   },
   {
     id: "faq-5",
-    question: "Do you supply bulk quantities?",
+    question: "Do you supply bulk wholesale quantities?",
     answer:
-      "We support B2B wholesale supply for wholesalers, distributors, retail chains, and contractors. Please submit your target product categories and estimated quantity so our team can confirm lead times and minimum order quantities.",
+      "Yes. Our manufacturing and packing workflow supports wholesalers, distributors, retail chains, builders, and project contractors. Share your target categories and estimated quantity so we can confirm scheduling and packing options.",
   },
   {
     id: "faq-6",
     question: "Do you offer private-label manufacturing?",
     answer:
-      "Private-label enquiries covering custom branding, printed retail cartons, instruction inserts, and barcode labeling can be reviewed during quotation. Share your packaging artwork or requirements with our team.",
+      "We support private-label enquiries covering custom branding, printed retail cartons, instruction inserts, and barcode labeling. Include your packaging requirements when submitting an enquiry.",
   },
   {
     id: "faq-7",
     question: "How can I request a product catalogue?",
     answer:
-      "You can request the latest product catalogue and editable specification sheets directly through our Contact Us or Request a Quote pages, or reach our sales team by email or WhatsApp.",
+      "Request the latest product catalogue and specification sheets directly via our Request a Quote or Contact pages, email us at glintinnovationllp@gmail.com, or message our team on WhatsApp at +91 99131 26256.",
   },
   {
     id: "faq-8",
     question: "How can international buyers contact your company?",
     answer:
-      "International importers, exporters, and brand buyers can submit an enquiry through our online quote form specifying their country, product category, and destination requirements, or contact our team directly via email or WhatsApp listed in the footer.",
+      "International importers, exporters, and brand buyers can submit enquiries through the online quote form specifying country, category, quantity, and any drawing attachments, or reach our Morbi, Gujarat team directly via email or WhatsApp.",
   },
 ];
 
-export interface PlaceholderTestimonial {
+export interface Testimonial {
   id: string;
   quote: string;
   clientName: string;
   companyName: string;
   country: string;
-  isPlaceholder: boolean;
 }
 
 /**
- * Clearly marked placeholder testimonials — NEVER fabricate real customer reviews.
- * Replace entries with verified customer feedback before going live.
+ * Only add verified, real customer testimonials here.
+ * When empty, the Testimonials section stays cleanly hidden from visitors.
  */
-export const testimonials: PlaceholderTestimonial[] = [
-  {
-    id: "test-1",
-    quote:
-      "[PLACEHOLDER TESTIMONIAL — Replace with verified client feedback describing product finish quality, moulding consistency, and packaging reliability.]",
-    clientName: "[Client Name]",
-    companyName: "[Wholesaler / Distributor Name]",
-    country: "[Country]",
-    isPlaceholder: true,
-  },
-  {
-    id: "test-2",
-    quote:
-      "[PLACEHOLDER TESTIMONIAL — Replace with verified feedback from an OEM or private-label partner regarding communication, sampling, and delivery coordination.]",
-    clientName: "[Client Name]",
-    companyName: "[Sanitaryware Brand Name]",
-    country: "[Country]",
-    isPlaceholder: true,
-  },
-  {
-    id: "test-3",
-    quote:
-      "[PLACEHOLDER TESTIMONIAL — Replace with verified feedback from a builder, contractor, or retail chain buyer.]",
-    clientName: "[Client Name]",
-    companyName: "[Company Name]",
-    country: "[Country]",
-    isPlaceholder: true,
-  },
-];
+export const testimonials: Testimonial[] = [];
 
 export interface ManufacturingStage {
   step: string;
@@ -108,55 +75,57 @@ export interface ManufacturingStage {
   summary: string;
   detail: string;
   image: string;
+  alt: string;
+  videoUrl?: string;
 }
 
 export const manufacturingStages: ManufacturingStage[] = [
   {
     step: "01",
     title: "Material Selection",
-    summary: "Incoming resin and hardware components prepared to product specification.",
-    detail:
-      "[Editable — Describe only confirmed raw material selection and incoming inspection procedures performed in-house.]",
+    summary: "Incoming resin compounds and hardware staged against each production order.",
+    detail: "Organized raw material batching and visual check prior to tooling setup.",
     image: "/images/detail-materials.jpg",
+    alt: "White and stone polymer resin granules beside a smooth moulded sample tile",
   },
   {
     step: "02",
     title: "Mould Preparation",
-    summary: "Precision tooling setup calibrated for clean surface contours and edge alignment.",
-    detail:
-      "[Editable — Detail mould preparation, cavity maintenance, and temperature setup as actually executed.]",
+    summary: "Tooling alignment, cavity inspection, and thermal conditioning before every run.",
+    detail: "Prepared mould surfaces help maintain crisp perimeter bevels and lid symmetry.",
     image: "/images/factory-moulding.jpg",
+    alt: "Modern industrial moulding press hall in clean architectural layout",
   },
   {
     step: "03",
-    title: "Manufacturing & Moulding",
-    summary: "Controlled forming of toilet seat lids and ergonomic rings.",
-    detail:
-      "[Editable — Insert confirmed moulding process description without unverified capacity figures.]",
-    image: "/images/factory-moulding.jpg",
+    title: "Component Forming",
+    summary: "Controlled forming of toilet seat lids, rings, and matched mounting sub-assemblies.",
+    detail: "Coordinated parts preparation covering lids, ergonomic rings, hinges, and bumpers.",
+    image: "/images/product-oem.jpg",
+    alt: "Exploded toilet seat cover components arranged neatly on off-white studio surface",
   },
   {
     step: "04",
-    title: "Finishing",
-    summary: "Edge trimming, surface smoothing, and hinge hardware pairing.",
-    detail:
-      "[Editable — Describe confirmed deburring, polishing, and assembly steps used on your production lines.]",
+    title: "Finishing & Hardware Pairing",
+    summary: "Edge smoothing, surface refinement, and precision metallic hinge fitting.",
+    detail: "Tight fit review aligning soft-close barrels, collars, and mounting plates.",
     image: "/images/detail-hinge.jpg",
+    alt: "Macro detail of brushed stainless steel soft-close hinge fitted to white seat edge",
   },
   {
     step: "05",
     title: "Quality Inspection",
-    summary: "Visual finish checks, fit verification, and component assembly review.",
-    detail:
-      "[Editable — Add only verified inspection checkpoints and standards actually implemented.]",
+    summary: "Surface finish, dimensional alignment, and hinge movement review.",
+    detail: "Inspected under bright linear light bars prior to packing approval.",
     image: "/images/factory-quality.jpg",
+    alt: "Quality specialist inspecting a glossy white toilet seat cover finish under linear light",
   },
   {
     step: "06",
     title: "Packaging & Dispatch",
-    summary: "Protective individual packing and export-ready master carton preparation.",
-    detail:
-      "[Editable — Note confirmed domestic/export packing formats and dispatch coordination.]",
+    summary: "Protective individual packing and export-ready master carton stacking.",
+    detail: "Structured palletizing for domestic transport and international container loading.",
     image: "/images/factory-packaging.jpg",
+    alt: "Neatly stacked unbranded export cartons arranged on pallets in dispatch zone",
   },
 ];

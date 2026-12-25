@@ -3,7 +3,8 @@
 import React, { useRef, useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, Play } from "lucide-react";
+import { company } from "@/data/company";
 import { manufacturingStages } from "@/data/faqs";
 
 export default function ManufacturingSection() {
@@ -21,7 +22,7 @@ export default function ManufacturingSection() {
     const el = trackRef.current;
     if (!el) return;
     el.scrollBy({
-      left: dir === "next" ? 420 : -420,
+      left: dir === "next" ? 440 : -440,
       behavior: "smooth",
     });
   };
@@ -64,6 +65,44 @@ export default function ManufacturingSection() {
           </div>
         </div>
 
+        {/* Optional full-width factory video banner (activates once company.manufacturingVideoUrl is set) */}
+        {company.manufacturingVideoUrl ? (
+          <div className="mt-12 relative aspect-[21/9] w-full overflow-hidden rounded-[28px] border border-[#D9D9D5] bg-[#171717]">
+            <video
+              src={company.manufacturingVideoUrl}
+              controls
+              playsInline
+              poster="/images/factory-moulding.jpg"
+              className="h-full w-full object-cover"
+            />
+          </div>
+        ) : (
+          <div className="mt-12 relative aspect-[21/9] min-h-[220px] w-full overflow-hidden rounded-[28px] border border-[#D9D9D5] bg-[#171717]">
+            <Image
+              src="/images/factory-moulding.jpg"
+              alt="Clean modern manufacturing press hall"
+              fill
+              sizes="100vw"
+              className="object-cover opacity-90"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#171717]/80 via-[#171717]/20 to-transparent" />
+            <div className="absolute bottom-6 left-6 right-6 flex flex-wrap items-end justify-between gap-4 text-[#F6F4EF]">
+              <div>
+                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#E76F36]">
+                  Morbi, Gujarat Facility
+                </p>
+                <p className="mt-1 font-display text-xl sm:text-2xl font-extrabold uppercase tracking-tight">
+                  Dedicated Toilet Seat Production Workflow
+                </p>
+              </div>
+              <span className="hidden sm:inline-flex items-center gap-2 rounded-full border border-white/25 bg-[#171717]/60 px-4 py-2 font-mono text-[10px] uppercase tracking-[0.12em] backdrop-blur-sm">
+                <Play className="h-3 w-3 text-[#E76F36]" />
+                06 Connected Stages
+              </span>
+            </div>
+          </div>
+        )}
+
         {/* Connected progress bar (desktop) */}
         <div className="mt-10 hidden lg:block">
           <div className="relative h-[2px] w-full bg-[#D9D9D5]">
@@ -80,20 +119,35 @@ export default function ManufacturingSection() {
           onScroll={handleScroll}
           className="mt-10 hidden lg:flex snap-x snap-mandatory gap-6 overflow-x-auto pb-4 no-scrollbar"
         >
-          {manufacturingStages.map((stage) => (
-            <article
+          {manufacturingStages.map((stage, idx) => (
+            <motion.article
               key={stage.step}
-              className="flex w-[400px] shrink-0 snap-start flex-col overflow-hidden rounded-[24px] border border-[#D9D9D5] bg-white"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.45, delay: idx * 0.05 }}
+              className="flex w-[410px] shrink-0 snap-start flex-col overflow-hidden rounded-[24px] border border-[#D9D9D5] bg-white"
             >
               <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#ECE8DF]">
-                <Image
-                  src={stage.image}
-                  alt={stage.title}
-                  fill
-                  sizes="400px"
-                  className="object-cover transition-transform duration-700 hover:scale-105"
-                />
-                <span className="absolute top-4 left-4 rounded-full bg-[#171717] px-3 py-1 font-mono text-[11px] font-semibold tracking-[0.12em] text-[#E76F36]">
+                {stage.videoUrl ? (
+                  <video
+                    src={stage.videoUrl}
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    className="h-full w-full object-cover"
+                  />
+                ) : (
+                  <Image
+                    src={stage.image}
+                    alt={stage.alt}
+                    fill
+                    sizes="410px"
+                    className="object-cover transition-transform duration-700 hover:scale-105"
+                  />
+                )}
+                <span className="absolute top-4 left-4 rounded-full bg-[#171717] px-3.5 py-1 font-mono text-[11px] font-bold tracking-[0.12em] text-[#E76F36]">
                   {stage.step}
                 </span>
               </div>
@@ -104,11 +158,11 @@ export default function ManufacturingSection() {
                 <p className="mt-2.5 text-sm leading-relaxed text-[#5A5A56]">
                   {stage.summary}
                 </p>
-                <p className="mt-auto pt-4 font-mono text-[10px] leading-relaxed text-[#5A5A56]/80 border-t border-[#D9D9D5]/70">
+                <p className="mt-auto pt-4 text-xs leading-relaxed text-[#5A5A56]/85 border-t border-[#D9D9D5]/70">
                   {stage.detail}
                 </p>
               </div>
-            </article>
+            </motion.article>
           ))}
         </div>
 
@@ -130,7 +184,7 @@ export default function ManufacturingSection() {
                 <div className="relative aspect-[16/10] w-full">
                   <Image
                     src={stage.image}
-                    alt={stage.title}
+                    alt={stage.alt}
                     fill
                     sizes="92vw"
                     className="object-cover"

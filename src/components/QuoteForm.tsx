@@ -1,38 +1,55 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
   AlertCircle,
   CheckCircle2,
+  FileText,
   Loader2,
   Mail,
   MessageCircle,
+  Paperclip,
   Send,
+  X,
 } from "lucide-react";
 import { company } from "@/data/company";
 import { productCategories } from "@/data/products";
-import { quoteFormSchema, type QuoteFormValues } from "@/lib/quote-schema";
+import {
+  ALLOWED_DRAWING_EXTENSIONS,
+  MAX_DRAWING_BYTES,
+  quoteFormSchema,
+  type QuoteFormValues,
+} from "@/lib/quote-schema";
 
 interface QuoteFormProps {
   defaultCategory?: string;
+  defaultProduct?: string;
 }
 
 type SubmitState =
   | { status: "idle" }
   | { status: "submitting" }
   | { status: "success"; message: string }
-  | { status: "unconfigured"; message: string; snapshot: QuoteFormValues }
+  | { status: "unconfigured"; message: string; snapshot: QuoteFormValues; drawingName?: string }
   | { status: "error"; message: string };
 
-export default function QuoteForm({ defaultCategory = "" }: QuoteFormProps) {
+export default function QuoteForm({
+  defaultCategory = "",
+  defaultProduct = "",
+}: QuoteFormProps) {
   const [submitState, setSubmitState] = useState<SubmitState>({ status: "idle" });
+  const [drawingFile, setDrawingFile] = useState<File | null>(null);
+  const [drawingError, setDrawingError] = useState<string | null>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const initialCategory = useMemo(() => {
     if (!defaultCategory) return "";
     const match = productCategories.find(
-      (c) => c.key === defaultCategory || c.label.toLowerCase() === defaultCategory.toLowerCase()
+      (c) =>
+        c.key === defaultCategory ||
+        c.label.toLowerCase() === defaultCategory.toLowerCase()
     );
     return match ? match.label : defaultCategory;
   }, [defaultCategory]);
@@ -52,18 +69,57 @@ export default function QuoteForm({ defaultCategory = "" }: QuoteFormProps) {
       country: "",
       productCategory: initialCategory,
       estimatedQuantity: "",
-      customizationRequirements: "",
-      message: "",
+      materialPreference: "",
+      colourPreference: "",
+      hingeRequirement: "",
+      oemRequirements: "",
+      message: defaultProduct
+        ? `Requesting B2B quotation and specifications for ${defaultProduct}.`
+        : "",
     },
   });
 
+  const handleFileChange = (file: File | null) => {
+    setDrawingError(null);
+    if (!file) {
+      setDrawingFile(null);
+      return;
+    }
+    if (file.size > MAX_DRAWING_BYTES) {
+      setDrawingError("File must be 10 MB or smaller.");
+      setDrawingFile(null);
+      return;
+    }
+    const lower = file.name.toLowerCase();
+    const ok = ALLOWED_DRAWING_EXTENSIONS.some((ext) => lower.endsWith(ext));
+    if (!ok) {
+      setDrawingError(
+        "Accepted formats: PDF, PNG, JPG, WEBP, DWG, DXF, STEP, STP, IGS."
+      );
+      setDrawingFile(null);
+      return;
+    }
+    setDrawingFile(file);
+  };
+
   const onSubmit = async (values: QuoteFormValues) => {
+    if (drawingError) return;
     setSubmitState({ status: "submitting" });
+
     try {
+      const formData = new FormData();
+      Object.entries(values).forEach(([key, val]) => {
+        if (typeof val === "string") {
+          formData.append(key, val);
+        }
+      });
+      if (drawingFile) {
+        formData.append("drawing", drawingFile);
+      }
+
       const response = await fetch("/api/quote", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(values),
+        body: formData,
       });
       const data = await response.json();
 
@@ -72,9 +128,11 @@ export default function QuoteForm({ defaultCategory = "" }: QuoteFormProps) {
           status: "success",
           message:
             data.message ||
-            "Your B2B enquiry has been received by our sales team.",
+            "Your B2B enquiry has been received by Glint Innovation LLP.",
         });
         reset();
+        setDrawingFile(null);
+        if (fileInputRef.current) fileInputRef.current.value = "";
         return;
       }
 
@@ -83,6 +141,7 @@ export default function QuoteForm({ defaultCategory = "" }: QuoteFormProps) {
           status: "unconfigured",
           message: data.error,
           snapshot: values,
+          drawingName: drawingFile?.name,
         });
         return;
       }
@@ -97,27 +156,29 @@ export default function QuoteForm({ defaultCategory = "" }: QuoteFormProps) {
       setSubmitState({
         status: "error",
         message:
-          "Network error while sending your enquiry. Please verify your connection or contact us directly.",
+          "Network error while sending your enquiry. Please verify your connection or reach us directly.",
       });
     }
   };
 
-  const buildMailtoHref = (v: QuoteFormValues) => {
+  const buildMailtoHref = (v: QuoteFormValues, drawingName?: string) => {
     const subject = encodeURIComponent(
-      `B2B Quote Enquiry: ${v.productCategory} — ${v.companyName}`
+      `B2B Quotation Request: ${v.productCategory} — ${v.companyName}`
     );
     const body = encodeURIComponent(
       [
         `Name: ${v.fullName}`,
         `Company: ${v.companyName}`,
         `Email: ${v.email}`,
-        `Phone: ${v.phone}`,
+        `Phone / WhatsApp: ${v.phone}`,
         `Country: ${v.country}`,
         `Product Category: ${v.productCategory}`,
         `Estimated Quantity: ${v.estimatedQuantity}`,
-        v.customizationRequirements
-          ? `Customization: ${v.customizationRequirements}`
-          : null,
+        v.materialPreference ? `Material Preference: ${v.materialPreference}` : null,
+        v.colourPreference ? `Colour Preference: ${v.colourPreference}` : null,
+        v.hingeRequirement ? `Hinge Requirement: ${v.hingeRequirement}` : null,
+        v.oemRequirements ? `OEM Requirements: ${v.oemRequirements}` : null,
+        drawingName ? `Drawing Attachment (attach manually): ${drawingName}` : null,
         "",
         "Message:",
         v.message,
@@ -128,9 +189,21 @@ export default function QuoteForm({ defaultCategory = "" }: QuoteFormProps) {
     return `mailto:${company.email}?subject=${subject}&body=${body}`;
   };
 
-  const buildWhatsAppHref = (v: QuoteFormValues) => {
+  const buildWhatsAppHref = (v: QuoteFormValues, drawingName?: string) => {
     const text = encodeURIComponent(
-      `B2B Quote Enquiry from ${v.fullName} (${v.companyName}, ${v.country}) | Category: ${v.productCategory} | Est. Qty: ${v.estimatedQuantity} | ${v.message}`
+      [
+        `Hello ${company.legalName},`,
+        `Quotation Enquiry from ${v.fullName} (${v.companyName}, ${v.country})`,
+        `Category: ${v.productCategory} | Qty: ${v.estimatedQuantity}`,
+        v.materialPreference ? `Material: ${v.materialPreference}` : null,
+        v.colourPreference ? `Colour: ${v.colourPreference}` : null,
+        v.hingeRequirement ? `Hinge: ${v.hingeRequirement}` : null,
+        v.oemRequirements ? `OEM: ${v.oemRequirements}` : null,
+        drawingName ? `Drawing ready to share: ${drawingName}` : null,
+        `Details: ${v.message}`,
+      ]
+        .filter(Boolean)
+        .join("\n")
     );
     return `${company.whatsappHref}?text=${text}`;
   };
@@ -143,14 +216,14 @@ export default function QuoteForm({ defaultCategory = "" }: QuoteFormProps) {
       <div className="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-[#D9D9D5] pb-5">
         <div>
           <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#E76F36]">
-            B2B Quotation Form
+            B2B Quotation & OEM Brief
           </span>
           <h2 className="mt-1 font-display text-2xl sm:text-3xl font-extrabold uppercase tracking-tight text-[#171717]">
-            Project & Wholesale Brief
+            Request a Quotation
           </h2>
         </div>
-        <span className="rounded-full bg-[#ECE8DF] px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.1em] text-[#5A5A56]">
-          Validated via Zod · /api/quote
+        <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#5A5A56]">
+          Direct Response · {company.address.city}, {company.address.region}
         </span>
       </div>
 
@@ -158,7 +231,7 @@ export default function QuoteForm({ defaultCategory = "" }: QuoteFormProps) {
         <div className="mb-8 flex items-start gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-5 text-emerald-950">
           <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-600 mt-0.5" />
           <div>
-            <p className="font-semibold text-sm">Enquiry Sent</p>
+            <p className="font-semibold text-sm">Enquiry Received</p>
             <p className="mt-1 text-sm text-emerald-900/80">
               {submitState.message}
             </p>
@@ -172,7 +245,7 @@ export default function QuoteForm({ defaultCategory = "" }: QuoteFormProps) {
             <AlertCircle className="h-5 w-5 shrink-0 text-[#E76F36] mt-0.5" />
             <div>
               <p className="font-semibold text-sm text-[#171717]">
-                Form Validated — Backend Integration Point Ready
+                Ready to Send Directly
               </p>
               <p className="mt-1 text-sm leading-relaxed text-[#5A5A56]">
                 {submitState.message}
@@ -181,17 +254,17 @@ export default function QuoteForm({ defaultCategory = "" }: QuoteFormProps) {
           </div>
           <div className="flex flex-wrap gap-3 pl-8">
             <a
-              href={buildMailtoHref(submitState.snapshot)}
+              href={buildMailtoHref(submitState.snapshot, submitState.drawingName)}
               className="inline-flex items-center gap-2 rounded-full bg-[#171717] px-5 py-2.5 text-[11px] font-bold uppercase tracking-[0.1em] text-white transition-colors hover:bg-[#E76F36]"
             >
               <Mail className="h-3.5 w-3.5" />
-              Open Pre-filled Email
+              Send via Email
             </a>
             <a
-              href={buildWhatsAppHref(submitState.snapshot)}
+              href={buildWhatsAppHref(submitState.snapshot, submitState.drawingName)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-[#171717]/20 bg-white px-5 py-2.5 text-[11px] font-bold uppercase tracking-[0.1em] text-[#171717] transition-colors hover:border-[#171717]"
+              className="inline-flex items-center gap-2 rounded-full bg-[#E76F36] px-5 py-2.5 text-[11px] font-bold uppercase tracking-[0.1em] text-white transition-colors hover:bg-[#d45d25]"
             >
               <MessageCircle className="h-3.5 w-3.5" />
               Send via WhatsApp
@@ -211,6 +284,7 @@ export default function QuoteForm({ defaultCategory = "" }: QuoteFormProps) {
       )}
 
       <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-6">
+        {/* Buyer Details */}
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <div>
             <label
@@ -255,7 +329,7 @@ export default function QuoteForm({ defaultCategory = "" }: QuoteFormProps) {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
           <div>
             <label
               htmlFor="email"
@@ -297,9 +371,7 @@ export default function QuoteForm({ defaultCategory = "" }: QuoteFormProps) {
               </p>
             )}
           </div>
-        </div>
 
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
           <div>
             <label
               htmlFor="country"
@@ -320,13 +392,16 @@ export default function QuoteForm({ defaultCategory = "" }: QuoteFormProps) {
               </p>
             )}
           </div>
+        </div>
 
+        {/* Product Requirements */}
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <div>
             <label
               htmlFor="productCategory"
               className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#171717]"
             >
-              Product Category *
+              Product Selection *
             </label>
             <select
               id="productCategory"
@@ -359,7 +434,7 @@ export default function QuoteForm({ defaultCategory = "" }: QuoteFormProps) {
             <input
               id="estimatedQuantity"
               type="text"
-              placeholder="e.g. 500 units / 1×20ft"
+              placeholder="e.g. 500 units / 1×20ft container"
               {...register("estimatedQuantity")}
               className={inputBase}
             />
@@ -371,20 +446,139 @@ export default function QuoteForm({ defaultCategory = "" }: QuoteFormProps) {
           </div>
         </div>
 
+        {/* Technical Preferences */}
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
+          <div>
+            <label
+              htmlFor="materialPreference"
+              className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#171717]"
+            >
+              Material Preference
+            </label>
+            <input
+              id="materialPreference"
+              type="text"
+              placeholder="e.g. Heavy-duty / Standard"
+              {...register("materialPreference")}
+              className={inputBase}
+            />
+          </div>
+
+          <div>
+            <label
+              htmlFor="colourPreference"
+              className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#171717]"
+            >
+              Colour Preference
+            </label>
+            <input
+              id="colourPreference"
+              type="text"
+              placeholder="e.g. Pure White / Matte Black"
+              {...register("colourPreference")}
+              className={inputBase}
+            />
+          </div>
+
+          <div>
+            <label
+              htmlFor="hingeRequirement"
+              className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#171717]"
+            >
+              Hinge Requirement
+            </label>
+            <select
+              id="hingeRequirement"
+              {...register("hingeRequirement")}
+              className={inputBase}
+            >
+              <option value="">Select hinge option</option>
+              <option value="Soft-Close (Top-Fix)">Soft-Close (Top-Fix)</option>
+              <option value="Soft-Close (Bottom-Fix)">Soft-Close (Bottom-Fix)</option>
+              <option value="Quick-Release Soft-Close">Quick-Release Soft-Close</option>
+              <option value="Standard Hinge">Standard Hinge</option>
+              <option value="Heavy-Duty Commercial Bar">Heavy-Duty Commercial Bar</option>
+              <option value="Custom / Advise">Custom / Advise</option>
+            </select>
+          </div>
+        </div>
+
         <div>
           <label
-            htmlFor="customizationRequirements"
+            htmlFor="oemRequirements"
             className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#171717]"
           >
-            Customization / OEM Requirements
+            OEM & Branding Requirements
           </label>
           <input
-            id="customizationRequirements"
+            id="oemRequirements"
             type="text"
-            placeholder="Optional: colour match, private-label packaging, logo print, hinge preference"
-            {...register("customizationRequirements")}
+            placeholder="Logo printing, custom retail box, insert cards, barcode labeling, or private-label notes"
+            {...register("oemRequirements")}
             className={inputBase}
           />
+        </div>
+
+        {/* Drawing / Reference File Upload */}
+        <div>
+          <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#171717]">
+            Product Drawing / Reference Upload (Optional)
+          </span>
+          <div className="mt-2">
+            {!drawingFile ? (
+              <label
+                htmlFor="drawing"
+                className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-[#171717]/25 bg-[#F6F4EF]/55 px-6 py-6 text-center transition-colors hover:border-[#E76F36] hover:bg-[#F6F4EF]"
+              >
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#171717] shadow-xs">
+                  <Paperclip className="h-4 w-4" />
+                </span>
+                <span className="text-sm font-medium text-[#171717]">
+                  Attach CAD, PDF, or product photo
+                </span>
+                <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#5A5A56]">
+                  PDF, PNG, JPG, DWG, DXF, STEP, STP, IGS · Max 10 MB
+                </span>
+                <input
+                  ref={fileInputRef}
+                  id="drawing"
+                  type="file"
+                  accept={ALLOWED_DRAWING_EXTENSIONS.join(",")}
+                  className="sr-only"
+                  onChange={(e) => handleFileChange(e.target.files?.[0] ?? null)}
+                />
+              </label>
+            ) : (
+              <div className="flex items-center justify-between gap-3 rounded-2xl border border-[#D9D9D5] bg-[#F6F4EF] px-4 py-3.5">
+                <div className="flex items-center gap-3 min-w-0">
+                  <FileText className="h-5 w-5 shrink-0 text-[#E76F36]" />
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-medium text-[#171717]">
+                      {drawingFile.name}
+                    </p>
+                    <p className="font-mono text-[10px] text-[#5A5A56]">
+                      {(drawingFile.size / 1024).toFixed(0)} KB
+                    </p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setDrawingFile(null);
+                    setDrawingError(null);
+                    if (fileInputRef.current) fileInputRef.current.value = "";
+                  }}
+                  aria-label="Remove attached file"
+                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-[#171717] hover:bg-[#171717] hover:text-white transition-colors"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+            )}
+            {drawingError && (
+              <p className="mt-1.5 text-xs text-red-600">{drawingError}</p>
+            )}
+          </div>
         </div>
 
         <div>
@@ -397,7 +591,7 @@ export default function QuoteForm({ defaultCategory = "" }: QuoteFormProps) {
           <textarea
             id="message"
             rows={5}
-            placeholder="Share pan shape references, target market, shipping preference, or catalogue request details…"
+            placeholder="Share target market, pan shape references, packing instructions, or catalogue request details…"
             {...register("message")}
             className={`${inputBase} resize-y`}
           />
@@ -424,7 +618,7 @@ export default function QuoteForm({ defaultCategory = "" }: QuoteFormProps) {
             {submitState.status === "submitting" ? (
               <>
                 <Loader2 className="h-4 w-4 animate-spin" />
-                Sending…
+                Validating…
               </>
             ) : (
               <>
