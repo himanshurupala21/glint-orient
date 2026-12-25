@@ -77,11 +77,20 @@ export default function RootLayout({
   const organizationJsonLd = {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: company.name,
+    name: company.legalName,
     url: company.websiteUrl,
     email: company.email,
     telephone: company.phone,
     description: company.shortDescription,
+    logo: `${company.websiteUrl}/images/glint-innovation-logo.png`,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: company.address.street,
+      addressLocality: company.address.city,
+      addressRegion: company.address.region,
+      postalCode: company.address.postalCode,
+      addressCountry: "IN",
+    },
   };
 
   return (

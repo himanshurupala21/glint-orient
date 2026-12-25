@@ -27,35 +27,35 @@ export interface CompanyProfile {
    */
   heroModelUrl: string | null;
   showcaseModelUrl: string | null;
-  /** Placeholder note shown subtly in B2B admin-editable data areas. */
+  /** Note shown subtly in the Contact info sidebar. */
   dataNotice: string;
 }
 
 export const company: CompanyProfile = {
-  name: "GLINT ORIENT",
-  legalName: "[INSERT LEGAL COMPANY NAME]",
-  tagline: "PRECISION. COMFORT. QUALITY.",
+  name: "GLINT INNOVATION",
+  legalName: "GLINT INNOVATION LLP",
+  tagline: "PREMIUM TOILET SEAT SOLUTIONS",
   shortDescription:
-    "Manufacturer of toilet seat covers, lids, accessories, and custom OEM sanitaryware solutions engineered for domestic and international B2B supply.",
-  email: "sales@yourcompany.com",
-  phone: "+00 000 000 0000",
-  whatsapp: "+00 000 000 0000",
-  whatsappHref: "https://wa.me/000000000000",
+    "Manufacturer of premium toilet seat covers, lids, accessories, and custom OEM sanitaryware solutions engineered in Morbi, Gujarat for domestic and international B2B supply.",
+  email: "glintinnovationllp@gmail.com",
+  phone: "+91 99131 26256",
+  whatsapp: "+91 99131 26256",
+  whatsappHref: "https://wa.me/919913126256",
   address: {
-    street: "[Industrial Area / Plot Number]",
-    city: "[City]",
-    region: "[State / Province]",
-    country: "[Country]",
-    postalCode: "[Postal Code]",
+    street: "Survey No. 708P2, Near Aarko Ceramic, At. Ghuntu",
+    city: "Morbi",
+    region: "Gujarat",
+    country: "India",
+    postalCode: "363 642",
   },
   social: {
-    linkedin: "https://www.linkedin.com/company/your-company",
-    instagram: "https://www.instagram.com/your-company",
+    linkedin: "https://www.linkedin.com/company/glint-innovation-llp",
+    instagram: "https://www.instagram.com/glintinnovationllp",
   },
-  businessHours: "Mon – Sat · [Business Hours & Time Zone]",
-  websiteUrl: "https://www.yourcompany.com",
+  businessHours: "Mon – Sat · IST (Confirm exact timings)",
+  websiteUrl: "https://glint-orient.vercel.app",
   heroModelUrl: null,
   showcaseModelUrl: null,
   dataNotice:
-    "Editable placeholder details — update src/data/company.ts with verified company information before production launch.",
+    "Verified company details sourced from the official Glint Innovation LLP letterhead. Update social profile links and business hours in src/data/company.ts if needed.",
 };

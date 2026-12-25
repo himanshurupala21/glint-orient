@@ -287,7 +287,7 @@ export default function QuoteForm({ defaultCategory = "" }: QuoteFormProps) {
             <input
               id="phone"
               type="tel"
-              placeholder="+00 000 000 0000"
+              placeholder="+91 98765 43210"
               {...register("phone")}
               className={inputBase}
             />

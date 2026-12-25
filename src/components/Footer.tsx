@@ -145,7 +145,7 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="pt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between text-xs text-[#D9D9D5]/55">
           <p>
-            © {year} {company.name} ({company.legalName}). All rights reserved.
+            © {year} {company.legalName}. All rights reserved.
           </p>
           <div className="flex flex-wrap items-center gap-6">
             {footerNav.support.map((item) => (
@@ -162,7 +162,7 @@ export default function Footer() {
 
         {/* Editable brand display wordmark */}
         <div className="mt-12 overflow-hidden select-none pointer-events-none">
-          <p className="font-display-tight text-[clamp(3.2rem,11vw,9.5rem)] uppercase text-white/[0.045] text-center whitespace-nowrap">
+          <p className="font-display-tight text-[clamp(2.4rem,8.4vw,7.4rem)] uppercase text-white/[0.045] text-center whitespace-nowrap">
             {company.name}
           </p>
         </div>
