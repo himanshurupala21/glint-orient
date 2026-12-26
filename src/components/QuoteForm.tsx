@@ -72,6 +72,7 @@ export default function QuoteForm({
       materialPreference: "",
       colourPreference: "",
       hingeRequirement: "",
+      packagingRequirements: "",
       oemRequirements: "",
       message: defaultProduct
         ? `Requesting B2B quotation and specifications for ${defaultProduct}.`
@@ -177,6 +178,7 @@ export default function QuoteForm({
         v.materialPreference ? `Material Preference: ${v.materialPreference}` : null,
         v.colourPreference ? `Colour Preference: ${v.colourPreference}` : null,
         v.hingeRequirement ? `Hinge Requirement: ${v.hingeRequirement}` : null,
+        v.packagingRequirements ? `Packaging Requirements: ${v.packagingRequirements}` : null,
         v.oemRequirements ? `OEM Requirements: ${v.oemRequirements}` : null,
         drawingName ? `Drawing Attachment (attach manually): ${drawingName}` : null,
         "",
@@ -198,6 +200,7 @@ export default function QuoteForm({
         v.materialPreference ? `Material: ${v.materialPreference}` : null,
         v.colourPreference ? `Colour: ${v.colourPreference}` : null,
         v.hingeRequirement ? `Hinge: ${v.hingeRequirement}` : null,
+        v.packagingRequirements ? `Packaging: ${v.packagingRequirements}` : null,
         v.oemRequirements ? `OEM: ${v.oemRequirements}` : null,
         drawingName ? `Drawing ready to share: ${drawingName}` : null,
         `Details: ${v.message}`,
@@ -503,20 +506,38 @@ export default function QuoteForm({
           </div>
         </div>
 
-        <div>
-          <label
-            htmlFor="oemRequirements"
-            className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#171717]"
-          >
-            OEM & Branding Requirements
-          </label>
-          <input
-            id="oemRequirements"
-            type="text"
-            placeholder="Logo printing, custom retail box, insert cards, barcode labeling, or private-label notes"
-            {...register("oemRequirements")}
-            className={inputBase}
-          />
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+          <div>
+            <label
+              htmlFor="packagingRequirements"
+              className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#171717]"
+            >
+              Packaging Requirements
+            </label>
+            <input
+              id="packagingRequirements"
+              type="text"
+              placeholder="e.g. Individual retail box, bulk carton, palletized"
+              {...register("packagingRequirements")}
+              className={inputBase}
+            />
+          </div>
+
+          <div>
+            <label
+              htmlFor="oemRequirements"
+              className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#171717]"
+            >
+              OEM & Branding Requirements
+            </label>
+            <input
+              id="oemRequirements"
+              type="text"
+              placeholder="Logo print, inserts, barcode label, or private-label notes"
+              {...register("oemRequirements")}
+              className={inputBase}
+            />
+          </div>
         </div>
 
         {/* Drawing / Reference File Upload */}

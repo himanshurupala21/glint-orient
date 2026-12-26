@@ -1,8 +1,9 @@
 import React from "react";
 import Link from "next/link";
-import { ArrowUpRight, Instagram, Linkedin, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { ArrowUpRight, Download, Instagram, Linkedin, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { company } from "@/data/company";
 import { footerNav } from "@/data/navigation";
+import { CATALOGUE_PDF_URL } from "@/data/products";
 import BrandLogo from "./BrandLogo";
 
 export default function Footer() {
@@ -134,13 +135,23 @@ export default function Footer() {
               </li>
             </ul>
 
-            <Link
-              href="/quote"
-              className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#E76F36] px-5 py-2.5 text-[11px] font-bold uppercase tracking-[0.1em] text-white transition-colors hover:bg-[#d45d25]"
-            >
-              Request a Quote
-              <ArrowUpRight className="h-3.5 w-3.5" />
-            </Link>
+            <div className="mt-4 flex flex-wrap gap-2.5">
+              <Link
+                href="/quote"
+                className="inline-flex items-center gap-2 rounded-full bg-[#E76F36] px-5 py-2.5 text-[11px] font-bold uppercase tracking-[0.1em] text-white transition-colors hover:bg-[#d45d25]"
+              >
+                Request a Quote
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </Link>
+              <a
+                href={CATALOGUE_PDF_URL}
+                download
+                className="inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.1em] text-[#F6F4EF] transition-colors hover:border-[#E76F36] hover:text-[#E76F36]"
+              >
+                <Download className="h-3.5 w-3.5" />
+                Catalogue PDF
+              </a>
+            </div>
           </div>
         </div>
 

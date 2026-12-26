@@ -16,6 +16,11 @@ export interface ProductColour {
   hex: string;
 }
 
+export interface ProductGalleryItem {
+  src: string;
+  label: string;
+}
+
 export interface Product {
   id: string;
   code: string;
@@ -30,20 +35,25 @@ export interface Product {
   image: string;
   hoverImage: string;
   gallery: string[];
+  galleryItems: ProductGalleryItem[];
   shape: "oval" | "d-shape" | "round" | "custom";
   availableMaterials: string[];
-  dimensions: {
-    length: string;
-    width: string;
-    hingeSpread: string;
-    thickness: string;
-  };
+  /** Only populate once exact verified measurements are confirmed. */
+  dimensions?: ProductSpec[];
+  /** Only populate once confirmed MOQ is provided. */
+  moq?: string;
+  /** Only populate once confirmed packaging standard is provided. */
+  packaging?: string;
   colours: ProductColour[];
   features: string[];
   specifications: ProductSpec[];
   applications: string[];
   finishVariant: "gloss-white" | "soft-white" | "matte-charcoal" | "warm-stone";
+  specPdfUrl: string;
 }
+
+export const CATALOGUE_PDF_URL =
+  "/catalogues/glint-innovation-product-catalogue.pdf";
 
 export const productCategories: { key: ProductCategoryKey | "all"; label: string }[] = [
   { key: "all", label: "All Products" },
@@ -74,19 +84,20 @@ export const products: Product[] = [
     gallery: [
       "/images/product-standard.jpg",
       "/images/detail-materials.jpg",
+      "/images/detail-hinge.jpg",
       "/images/factory-packaging.jpg",
+    ],
+    galleryItems: [
+      { src: "/images/product-standard.jpg", label: "Front / 3/4 View" },
+      { src: "/images/detail-materials.jpg", label: "Material Detail" },
+      { src: "/images/detail-hinge.jpg", label: "Hinge Close-Up" },
+      { src: "/images/factory-packaging.jpg", label: "Export Packing" },
     ],
     shape: "oval",
     availableMaterials: [
       "Standard moulded polymer options",
       "Custom grade selection on enquiry",
     ],
-    dimensions: {
-      length: "Per pan compatibility sheet",
-      width: "Per pan compatibility sheet",
-      hingeSpread: "Adjustable / standard range on request",
-      thickness: "Per selected SKU drawing",
-    },
     colours: [
       { name: "Pure White", hex: "#F7F7F5" },
       { name: "Warm Ivory", hex: "#EAE4D8" },
@@ -104,10 +115,10 @@ export const products: Product[] = [
       { label: "Hinge System", value: "Standard or Soft-Close" },
       { label: "Fixing Type", value: "Top-Fix / Bottom-Fix" },
       { label: "Surface Finish", value: "Gloss / Matte" },
-      { label: "Packing Format", value: "Individual Box / Bulk Carton" },
     ],
     applications: ["Residential Housing", "Wholesale Distribution", "Retail Chains"],
     finishVariant: "gloss-white",
+    specPdfUrl: "/catalogues/specs/GI-STD-01.pdf",
   },
   {
     id: "gi-prm-02",
@@ -127,19 +138,20 @@ export const products: Product[] = [
     gallery: [
       "/images/product-premium.jpg",
       "/images/detail-hinge.jpg",
+      "/images/product-soft-close.jpg",
       "/images/factory-quality.jpg",
+    ],
+    galleryItems: [
+      { src: "/images/product-premium.jpg", label: "Side / 3/4 View" },
+      { src: "/images/detail-hinge.jpg", label: "Hinge Close-Up" },
+      { src: "/images/product-soft-close.jpg", label: "Open Profile" },
+      { src: "/images/factory-quality.jpg", label: "Finish Inspection" },
     ],
     shape: "d-shape",
     availableMaterials: [
       "Premium smooth-finish resin options",
       "Finish specifications confirmed at quotation",
     ],
-    dimensions: {
-      length: "Per pan compatibility sheet",
-      width: "Per pan compatibility sheet",
-      hingeSpread: "Confirmed per ceramic drawing",
-      thickness: "Slim-profile architectural section",
-    },
     colours: [
       { name: "Studio White", hex: "#FFFFFF" },
       { name: "Warm Sand", hex: "#D6C2A4" },
@@ -157,10 +169,10 @@ export const products: Product[] = [
       { label: "Hinge System", value: "Soft-Close / Quick-Release Option" },
       { label: "Hardware Finish", value: "Brushed Steel / Chrome / Matte Black" },
       { label: "Lid Overhang", value: "Wrap-Over / Flush" },
-      { label: "Branding Option", value: "Private-Label Ready" },
     ],
     applications: ["Boutique Retail", "Hospitality Projects", "Private-Label Brands"],
     finishVariant: "gloss-white",
+    specPdfUrl: "/catalogues/specs/GI-PRM-02.pdf",
   },
   {
     id: "gi-sfc-03",
@@ -180,19 +192,20 @@ export const products: Product[] = [
     gallery: [
       "/images/product-soft-close.jpg",
       "/images/detail-hinge.jpg",
+      "/images/product-oem.jpg",
       "/images/factory-quality.jpg",
+    ],
+    galleryItems: [
+      { src: "/images/product-soft-close.jpg", label: "Open Angle" },
+      { src: "/images/detail-hinge.jpg", label: "Hinge Close-Up" },
+      { src: "/images/product-oem.jpg", label: "Hardware Kit" },
+      { src: "/images/factory-quality.jpg", label: "Surface Check" },
     ],
     shape: "oval",
     availableMaterials: [
       "Moulded seat body matched to tier",
       "Precision metallic & damped hinge assembly",
     ],
-    dimensions: {
-      length: "Per pan compatibility sheet",
-      width: "Per pan compatibility sheet",
-      hingeSpread: "Adjustable fixing range on request",
-      thickness: "Ergonomic contoured profile",
-    },
     colours: [
       { name: "Gloss White", hex: "#FAF9F6" },
       { name: "Alpine Soft White", hex: "#EFECE6" },
@@ -209,11 +222,11 @@ export const products: Product[] = [
       { label: "Closing Mechanism", value: "Damped Soft-Close" },
       { label: "Release Option", value: "One-Button / Two-Button" },
       { label: "Fixing System", value: "Top-Fix / Bottom-Fix" },
-      { label: "Packing Format", value: "Single Box with Mounting Kit" },
-      { label: "Supply Terms", value: "Bulk & OEM Enquiry" },
+      { label: "Supply Scope", value: "Bulk Wholesale & OEM" },
     ],
     applications: ["Residential Projects", "Hotels & Apartments", "Sanitaryware Brands"],
     finishVariant: "gloss-white",
+    specPdfUrl: "/catalogues/specs/GI-SFC-03.pdf",
   },
   {
     id: "gi-hvy-04",
@@ -232,20 +245,21 @@ export const products: Product[] = [
     hoverImage: "/images/factory-quality.jpg",
     gallery: [
       "/images/product-heavy-duty.jpg",
+      "/images/detail-hinge.jpg",
       "/images/factory-moulding.jpg",
       "/images/factory-quality.jpg",
+    ],
+    galleryItems: [
+      { src: "/images/product-heavy-duty.jpg", label: "Front / Angle" },
+      { src: "/images/detail-hinge.jpg", label: "Hinge Close-Up" },
+      { src: "/images/factory-moulding.jpg", label: "Moulding Line" },
+      { src: "/images/factory-quality.jpg", label: "Inspection" },
     ],
     shape: "oval",
     availableMaterials: [
       "Reinforced polymer grade options",
       "Heavy-duty metallic hinge bar hardware",
     ],
-    dimensions: {
-      length: "Per commercial pan drawing",
-      width: "Per commercial pan drawing",
-      hingeSpread: "Confirmed on enquiry",
-      thickness: "Reinforced commercial section",
-    },
     colours: [
       { name: "Commercial White", hex: "#F4F3EF" },
       { name: "Soft Grey", hex: "#D0CFCB" },
@@ -263,10 +277,10 @@ export const products: Product[] = [
       { label: "Seat Configuration", value: "Open-Front / Closed-Front" },
       { label: "Hinge Hardware", value: "Reinforced Metallic Bar" },
       { label: "Stability Pads", value: "Multi-Point Bumpers" },
-      { label: "Packing Format", value: "Bulk Contractor / Palletized" },
     ],
     applications: ["Builders & Contractors", "Commercial Offices", "Public Facilities"],
     finishVariant: "soft-white",
+    specPdfUrl: "/catalogues/specs/GI-HVY-04.pdf",
   },
   {
     id: "gi-des-05",
@@ -286,19 +300,20 @@ export const products: Product[] = [
     gallery: [
       "/images/product-designer.jpg",
       "/images/cta-dark-seat.jpg",
+      "/images/detail-hinge.jpg",
       "/images/detail-materials.jpg",
+    ],
+    galleryItems: [
+      { src: "/images/product-designer.jpg", label: "Top / 3/4 View" },
+      { src: "/images/cta-dark-seat.jpg", label: "Side Silhouette" },
+      { src: "/images/detail-hinge.jpg", label: "Hinge Close-Up" },
+      { src: "/images/detail-materials.jpg", label: "Material Detail" },
     ],
     shape: "d-shape",
     availableMaterials: [
       "Matte-surface moulded options",
       "Custom colour & texture matching on enquiry",
     ],
-    dimensions: {
-      length: "Per pan compatibility sheet",
-      width: "Per pan compatibility sheet",
-      hingeSpread: "Confirmed per ceramic drawing",
-      thickness: "Ultra-slim architectural edge",
-    },
     colours: [
       { name: "Matte Charcoal", hex: "#1B1B1B" },
       { name: "Muted Beige", hex: "#D6C2A4" },
@@ -313,13 +328,13 @@ export const products: Product[] = [
     specifications: [
       { label: "Product Code", value: "GI-DES-05" },
       { label: "Surface Aesthetic", value: "Architectural Matte" },
-      { label: "Colour Matching", value: "Custom Shade Coordination" },
       { label: "Profile Shape", value: "Minimal D-Shape / Custom" },
       { label: "Hinge Finish", value: "Satin Dark / Brushed / Matched" },
-      { label: "Packaging", value: "Premium Branded Carton" },
+      { label: "Colour Matching", value: "Custom Shade Coordination" },
     ],
     applications: ["Design Showrooms", "Luxury Residences", "Boutique Hospitality"],
     finishVariant: "matte-charcoal",
+    specPdfUrl: "/catalogues/specs/GI-DES-05.pdf",
   },
   {
     id: "gi-oem-06",
@@ -339,19 +354,20 @@ export const products: Product[] = [
     gallery: [
       "/images/product-oem.jpg",
       "/images/factory-moulding.jpg",
+      "/images/detail-hinge.jpg",
       "/images/factory-packaging.jpg",
+    ],
+    galleryItems: [
+      { src: "/images/product-oem.jpg", label: "Exploded Kit" },
+      { src: "/images/factory-moulding.jpg", label: "Production Line" },
+      { src: "/images/detail-hinge.jpg", label: "Hinge Close-Up" },
+      { src: "/images/factory-packaging.jpg", label: "Export Packing" },
     ],
     shape: "custom",
     availableMaterials: [
       "Material grades aligned to project target",
       "Custom hinge, bumper & mounting kits",
     ],
-    dimensions: {
-      length: "Per CAD drawing or sample",
-      width: "Per CAD drawing or sample",
-      hingeSpread: "Custom fixed or adjustable",
-      thickness: "Per approved product design",
-    },
     colours: [
       { name: "Studio White", hex: "#FFFFFF" },
       { name: "Signal Orange", hex: "#E76F36" },
@@ -368,11 +384,11 @@ export const products: Product[] = [
       { label: "Development Scope", value: "Private Label / Custom Tooling" },
       { label: "Input Accepted", value: "CAD / PDF Drawing / Sample" },
       { label: "Branding Options", value: "Lid Print / Label / Retail Box" },
-      { label: "Lead Time & MOQ", value: "Confirmed Upon Review" },
       { label: "Dispatch Scope", value: "Domestic & International Export" },
     ],
     applications: ["OEM Brands", "International Importers", "Regional Distributors"],
     finishVariant: "gloss-white",
+    specPdfUrl: "/catalogues/specs/GI-OEM-06.pdf",
   },
 ];
 

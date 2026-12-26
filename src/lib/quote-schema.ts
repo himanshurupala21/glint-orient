@@ -42,6 +42,7 @@ export const quoteFormSchema = z.object({
   colourPreference: z.string().trim().max(120).optional(),
   hingeRequirement: z.string().trim().max(160).optional(),
   oemRequirements: z.string().trim().max(500).optional(),
+  packagingRequirements: z.string().trim().max(300).optional(),
   message: z
     .string()
     .trim()

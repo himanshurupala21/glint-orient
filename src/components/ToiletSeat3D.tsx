@@ -712,8 +712,8 @@ export default function ToiletSeat3D({
   return (
     <div className={`relative h-full w-full ${className}`}>
       <Canvas
-        shadows
-        dpr={[1, 2]}
+        shadows="percentage"
+        dpr={[1, 1.5]}
         camera={{
           position: CAMERA_PRESETS[cameraPreset].pos,
           fov: heroMode ? 33 : 36,
